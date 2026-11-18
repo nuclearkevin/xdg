@@ -189,7 +189,8 @@ XDG::segments(const Position& start,
       hit_primitives.clear();
     }
 
-    // if walk_elements returned with some distance left this loop will repeat so we need to clear current element so that we can find the next entry point into the volume
+    // if walk_elements returned with some distance left this loop will repeat so we need to clear current element 
+    // so that we can find the next entry point into the volume
     current_element = ID_NONE;
   }
   return segments;
