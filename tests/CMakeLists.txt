@@ -17,6 +17,7 @@ test_no_geom
 test_ray_duals
 test_xdg_interface
 test_tet_containment
+test_prism_containment
 test_hex_containment
 test_tracks
 test_walk_elements
@@ -103,6 +104,7 @@ jezebel-quads.exo
 jezebel-quads.h5m
 pincell.h5m
 pincell-implicit.exo
+prism_mesh.exo
 small-tet-mesh.h5m
 small-tet-mesh.exo
 single-tet.h5m

@@ -622,6 +622,73 @@ TEST_CASE("Multiblock sidesets")
   assert(tracks.size() > 0);
 }
 
+struct TetAMRMesh {
+  static constexpr std::string_view filename = "amr_mesh_tet.exo";
+  static constexpr int num_elements_total = 6352;
+  static constexpr int num_faces_vol1 = 768;
+  static constexpr int num_faces_ipc = 1103;
+  static constexpr double h0_elem_volume = 0.020833333;
+  static constexpr double h1_elem_volume = h0_elem_volume / 8.0;
+  static constexpr double h2_elem_volume = h1_elem_volume / 8.0;
+  static constexpr std::array<double, 22> valid_segments_1 {
+    0.0625, 0.375,  0.0625, 0.0625, 0.375,
+    0.0625, 0.0625, 0.0625, 0.0625, 0.0625,
+    0.0625, 0.0625, 0.0625, 0.0625, 0.0625,
+    0.0625, 0.0625, 0.0625, 0.0625, 0.0625,
+    0.0625, 0.0625
+  };
+  static constexpr std::array<double, 25> valid_segments_2 {
+    0.0625, 0.0625, 0.375,  0.0625, 0.0625,
+    0.125,  0.0625, 0.0625, 0.125,  0.0625,
+    0.0625, 0.0625, 0.0625, 0.0625, 0.0625,
+    0.0625, 0.0625, 0.0625, 0.0625, 0.0625,
+    0.0625, 0.0625, 0.0625, 0.0625, 0.0625
+  };
+  static constexpr std::array<double, 32> valid_segments_3 {
+    0.0625, 0.0625, 0.0625, 0.0625, 0.0625,
+    0.0625, 0.0625, 0.0625, 0.0625, 0.0625,
+    0.0625, 0.0625, 0.0625, 0.0625, 0.0625,
+    0.0625, 0.0625, 0.0625, 0.0625, 0.0625,
+    0.0625, 0.0625, 0.0625, 0.0625, 0.0625,
+    0.0625, 0.0625, 0.0625, 0.0625, 0.0625,
+    0.0625, 0.0625
+  };
+};
+struct HexAMRMesh {
+  static constexpr std::string_view filename = "amr_mesh_hex.exo";
+  static constexpr int num_elements_total = 1096;
+  static constexpr int num_faces_vol1 = 384;
+  static constexpr int num_faces_ipc = 580;
+  static constexpr double h0_elem_volume = 0.125;
+  static constexpr double h1_elem_volume = h0_elem_volume / 8.0;
+  static constexpr double h2_elem_volume = h1_elem_volume / 8.0;
+  static constexpr std::array<double, 11> valid_segments_1 {
+    0.5,   0.25,  0.25,  0.125, 0.125,
+    0.125, 0.125, 0.125, 0.125, 0.125,
+    0.125
+  };
+  static constexpr auto valid_segments_2 = valid_segments_1;
+  static constexpr std::array<double, 16> valid_segments_3 {
+    0.125, 0.125, 0.125, 0.125, 0.125,
+    0.125, 0.125, 0.125, 0.125, 0.125,
+    0.125, 0.125, 0.125, 0.125, 0.125,
+    0.125
+  };
+};
+
+TEST_CASE("TEST libMesh Raytrace Prisms")
+{
+  std::shared_ptr<XDG> xdg = XDG::create(MeshLibrary::LIBMESH);
+  xdg->mesh_manager()->mesh_library();
+  REQUIRE(xdg->mesh_manager()->mesh_library() == MeshLibrary::LIBMESH);
+  const auto& mesh_manager = xdg->mesh_manager();
+  mesh_manager->load_file("prism_mesh.exo");
+  mesh_manager->init();
+  xdg->prepare_raytracer();
+
+  REQUIRE(mesh_manager->num_volumes() == 5);
+}
+
 TEMPLATE_TEST_CASE("TEST libMesh Raytrace Quads", "[libMesh][faces][quads]",
                    Embree_Raytracer)
 {
